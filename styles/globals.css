@@ -1,0 +1,179 @@
+@import "tailwindcss";
+
+:root {
+  --background: #03130d;
+  --background-secondary: #062019;
+  --background-tertiary: #0b3026;
+  --foreground: #f2fff8;
+  --foreground-secondary: #b8d8ca;
+  --foreground-tertiary: #719284;
+  --garden-green: #37d67a;
+  --dark-green: #0f5f3f;
+  --eco-blue: #2dd4ff;
+  --soft-yellow: #f6d86b;
+  --danger: #ef4444;
+  --success: #37d67a;
+  --warning: #f6d86b;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-background-secondary: var(--background-secondary);
+  --color-background-tertiary: var(--background-tertiary);
+  --color-foreground: var(--foreground);
+  --color-foreground-secondary: var(--foreground-secondary);
+  --color-foreground-tertiary: var(--foreground-tertiary);
+  --color-primary: var(--garden-green);
+  --color-primary-light: #7cf5aa;
+  --color-primary-dark: var(--dark-green);
+  --color-primary-glow: var(--garden-green);
+  --color-secondary: var(--eco-blue);
+  --color-secondary-light: #8eeaff;
+  --color-secondary-glow: var(--eco-blue);
+  --color-cyan-light: var(--eco-blue);
+  --color-accent: var(--soft-yellow);
+  --color-accent-light: #ffe99a;
+  --color-accent-glow: var(--soft-yellow);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-inter), Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  margin: 0;
+  padding: 0;
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 20% 5%, rgba(55, 214, 122, 0.18), transparent 34rem),
+    radial-gradient(circle at 85% 10%, rgba(45, 212, 255, 0.14), transparent 28rem),
+    linear-gradient(180deg, #03130d 0%, #041711 45%, #020806 100%);
+  color: var(--foreground);
+  font-family: var(--font-inter), Arial, sans-serif;
+}
+
+button,
+a,
+input {
+  outline-color: var(--eco-blue);
+}
+
+::selection {
+  background: rgba(55, 214, 122, 0.35);
+  color: var(--foreground);
+}
+
+.aurora-bg {
+  background:
+    linear-gradient(120deg, rgba(6, 32, 25, 0.94), rgba(3, 19, 13, 0.92)),
+    radial-gradient(circle at 12% 20%, rgba(55, 214, 122, 0.26), transparent 28rem),
+    radial-gradient(circle at 82% 18%, rgba(45, 212, 255, 0.2), transparent 32rem),
+    radial-gradient(circle at 50% 85%, rgba(246, 216, 107, 0.12), transparent 30rem);
+  background-size: 160% 160%;
+  animation: eco-aurora 18s ease-in-out infinite alternate;
+}
+
+.glass {
+  background: linear-gradient(145deg, rgba(242, 255, 248, 0.09), rgba(242, 255, 248, 0.035));
+  border: 1px solid rgba(124, 245, 170, 0.16);
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(18px);
+}
+
+.gradient-text {
+  background: linear-gradient(110deg, #7cf5aa, #2dd4ff 48%, #f6d86b);
+  background-clip: text;
+  color: transparent;
+}
+
+.gradient-text-neon {
+  background: linear-gradient(100deg, #f2fff8 0%, #7cf5aa 38%, #2dd4ff 72%, #f6d86b 100%);
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 18px rgba(55, 214, 122, 0.2));
+}
+
+.eco-grid {
+  background-image:
+    linear-gradient(rgba(124, 245, 170, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(45, 212, 255, 0.06) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: radial-gradient(circle at center, black 0%, transparent 72%);
+}
+
+.eco-glow {
+  box-shadow:
+    0 0 0 1px rgba(124, 245, 170, 0.14),
+    0 0 35px rgba(55, 214, 122, 0.2),
+    0 0 80px rgba(45, 212, 255, 0.1);
+}
+
+.shadow-glow-blue {
+  box-shadow: 0 16px 42px rgba(45, 212, 255, 0.2), 0 0 26px rgba(55, 214, 122, 0.2);
+}
+
+.shadow-glow-lg {
+  box-shadow: 0 22px 70px rgba(55, 214, 122, 0.26), 0 0 42px rgba(45, 212, 255, 0.2);
+}
+
+.shadow-glow-sm {
+  box-shadow: 0 10px 30px rgba(55, 214, 122, 0.18);
+}
+
+.particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(124, 245, 170, 0.7);
+  box-shadow: 0 0 18px rgba(55, 214, 122, 0.65);
+  animation: particle-drift 12s ease-in-out infinite;
+}
+
+@keyframes eco-aurora {
+  0% {
+    background-position: 0% 40%;
+  }
+  100% {
+    background-position: 100% 60%;
+  }
+}
+
+@keyframes particle-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate3d(18px, -28px, 0) scale(1.45);
+    opacity: 0.95;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
